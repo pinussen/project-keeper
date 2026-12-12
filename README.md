@@ -61,3 +61,7 @@ Keep documentation, templates, examples and code comments in English. Make reusa
 ## Initial scope
 
 Instructions, templates, generated adapters and documentation. An opt-in installer/updater now supports selected known destinations. Unattended background updates and a cross-project dashboard remain outside scope; running installation in an adopting environment is a separate user action.
+
+## Optional multi-agent coordination
+
+For concurrent agents, see [Shared task register](docs/SHARED_TASKS.md) for the opt-in Git-backed reservation pilot and migration precautions.
