@@ -99,3 +99,6 @@ Explicit scope change, 2026-10-08: implement the previously deferred installer a
 Supersedes the earlier installer exclusion for this bounded implementation. No background updater, automatic installation into every discovered tool or portfolio features are included.
 
 Installer follow-up delivered. Next action: user previews selected installation destinations and performs practical testing. No further feature work has started.
+
+## Follow-up: shared task reservations (2026-12-12)
+Explicitly authorized multi-agent coordination. Add an opt-in Git-backed task register, retaining existing project plans and logs. Acceptance: atomic competing claims, conflict scopes, durable lifecycle/history, explicit reconciliation, documentation and tests. Implementation proposed on work/shared-task-register; test execution and adopting-project cutover pending. No new service or automatic installation.
