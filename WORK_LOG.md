@@ -113,3 +113,6 @@
 ## 2026-10-08 — installer delivered for practical testing
 - Published 8601eb78decd538e2f6d69d676ce49ec30b8182b; fetched main and verified all 34 files against local content.
 - U4 complete. Next action is a user-side dry-run for selected destinations, then an explicitly selected install. No live user configuration was changed during development.
+
+## 2026-12-12 — shared task register pilot
+Added scripts/task_register.py, docs/SHARED_TASKS.md and tests/test_task_register.py on a separate branch. Uses a dedicated adopting-project state branch and ordinary Git fast-forward updates; no automatic expiration. Local checkout of the public repository failed due to DNS resolution in the execution environment. Tests authored, not yet executed. No adopting-project state changed. Next: execute tests and reconcile existing ownership before adoption.
