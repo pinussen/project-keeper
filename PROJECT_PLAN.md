@@ -102,3 +102,7 @@ Installer follow-up delivered. Next action: user previews selected installation 
 
 ## Follow-up: shared task reservations (2026-12-12)
 Explicitly authorized multi-agent coordination. Add an opt-in Git-backed task register, retaining existing project plans and logs. Acceptance: atomic competing claims, conflict scopes, durable lifecycle/history, explicit reconciliation, documentation and tests. Implementation on work/shared-task-register; all three new local Git regression tests passed on exact verified source and test blobs. Adopting-project cutover remains pending. No new service or automatic installation.
+
+## Follow-up: iterative review and handoff (2026-12-22)
+In progress on feature/review-handoff. Preserve schema 1 reservations across review cycles, record revision-linked feedback and rotate tokens on explicit transfer. Verify with local Git tests, document coordinated upgrades and open a PR. No adopting-project changes.
+Implementation and register verification done. All five register tests passed across two runs. One unrelated Windows installer test failed (see work log). Ready for PR review, adoption deferred.

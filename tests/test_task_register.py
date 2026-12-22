@@ -4,6 +4,10 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from argparse import Namespace
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "scripts"))
+import task_register
 
 CLI = pathlib.Path(__file__).resolve().parents[1] / "scripts/task_register.py"
 
@@ -40,6 +44,53 @@ class RegisterTests(unittest.TestCase):
         self.call("finish", "A", *identity, "--evidence", "review", ok=False)
         self.call("finish", "A", *identity, "--confirm", "--evidence", "review")
         self.claim("B", "two")
+
+    def test_existing_schema_one_review(self):
+        original = dict(action="submit", owner="one", branch="work/a",
+                        at="2026-01-01T00:00:00Z", evidence="tested r1")
+        task = dict(title="A", scope="same", status="review", owner="one",
+                    token="existing", branch="work/a", heartbeat=original["at"],
+                    history=[original.copy()])
+        data = {"schema": 1, "tasks": {"A": task}}
+        args = Namespace(command="request-changes", task="A", owner="one",
+                         token="existing", reviewer="peer", revision="r1",
+                         feedback="add coverage", evidence=None)
+        task_register.transition(data, args)
+        args.command = "start"
+        task_register.transition(data, args)
+        self.assertEqual(task["status"], "in_progress")
+        self.assertEqual(task["token"], "existing")
+        self.assertEqual(task["history"][0], original)
+        self.assertEqual(task["history"][1]["revision"], "r1")
+
+    def test_review_rounds_and_transfer(self):
+        token = self.claim()["token"]
+        old = ("--owner", "one", "--token", token)
+        review = ("--reviewer", "peer", "--revision", "r1")
+        self.call("start", "A", *old)
+        self.call("submit", "A", *old, "--revision", "r1", "--evidence", "tests")
+        self.call("request-changes", "A", *old, *review, "--feedback", " ", ok=False)
+        self.call("request-changes", "A", *old, *review, "--feedback", "add test")
+        task = self.call("list")["tasks"]["A"]
+        self.assertEqual((task["status"], task["token"]), ("changes_requested", token))
+        self.call("claim", "B", "--owner", "two", "--branch", "work/two", ok=False)
+        self.call("start", "A", *old)
+        self.call("submit", "A", *old, "--revision", "r2", "--evidence", "retested")
+        transfer = ("handoff", "A", *old, "--new-owner", "two", "--branch", "work/two",
+                    "--evidence", "stopped, pushed r2")
+        self.call(*transfer, ok=False)
+        moved = self.call(*transfer, "--confirm")["task"]
+        self.assertNotEqual(token, moved["token"])
+        self.assertEqual(moved["history"][-1]["previous_owner"], "one")
+        new = ("--owner", "two", "--token", moved["token"])
+        finish = ("--confirm", "--evidence", "passed")
+        self.call("finish", "A", *old, *finish, "--reviewer", "peer", "--revision", "r2", ok=False)
+        self.call("finish", "A", *new, *finish, *review, ok=False)
+        done = self.call("finish", "A", *new, *finish, "--reviewer", "peer", "--revision", "r2")["task"]
+        decisions = [e for e in done["history"] if "feedback" in e]
+        self.assertEqual([(e["revision"], e["feedback"], e["owner"]) for e in decisions],
+                         [("r1", "add test", "one"), ("r2", "passed", "two")])
+        self.assertTrue(all(e["at"] and e["reviewer"] == "peer" for e in decisions))
 
     def test_concurrent_claim(self):
         procs = [subprocess.Popen(self.cmd("claim", task, "--owner", task,

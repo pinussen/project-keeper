@@ -119,3 +119,6 @@ Added scripts/task_register.py, docs/SHARED_TASKS.md and tests/test_task_registe
 
 ## 2026-12-12 — shared register validation
 Reconstructed the two new Python files from revision 5de584ae501a90c504ecd30c0f4d16e19bb56f24 and verified Git blob hashes b64fe32a1c805f37a5b43c86304816d344fc9916 and 67ae11de89f22ed8414a2fd842a50d7b5abec9b0. All three new unittest tests passed using real local bare Git repositories (concurrent conflict-scope claims, lifecycle and explicit release). Reviewed all six changed paths for project-specific or sensitive content; none found. Full existing installer suite and live remote adoption not tested. No adopting-project state changed.
+
+## 2026-12-22 - iterative reviews and handoff
+Extended scripts/task_register.py and docs/SHARED_TASKS.md with revision-linked review decisions, retained conflict scopes, confirmed token rotation and a coordinated schema 1 upgrade guide. No adopting projects touched. Windows Python 3.11 discovery passed 18/19 including all four Git register tests. The additional legacy open-review fixture passed separately. Unchanged installer code raised a managed-content conflict in test_update_preserves_edits_outside_managed_block. Left installer behavior outside this change. Git diff whitespace check passed. Next step is PR review.
