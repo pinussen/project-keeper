@@ -69,17 +69,18 @@ class InstallerTests(unittest.TestCase):
 
     def test_update_preserves_edits_outside_managed_block(self):
         self.apply(); path=Path(self.item()['path'])
-        path.write_text('New user instruction\n' + installer.read(path) + '\nAnother user instruction')
+        # Preserve the managed bytes even when Windows translates text writes.
+        path.write_bytes(b'New user instruction\r\n' + path.read_bytes() + b'\r\nAnother user instruction')
         (self.repo / 'adapters/claude/CLAUDE.md').write_text(self.policy + 'New rule\n')
         self.apply()
         result=installer.read(path)
-        self.assertTrue(result.startswith('New user instruction\n'))
-        self.assertTrue(result.endswith('\nAnother user instruction'))
+        self.assertTrue(result.startswith('New user instruction\r\n'))
+        self.assertTrue(result.endswith('\r\nAnother user instruction'))
         self.assertIn('New rule', result)
 
     def test_local_managed_edit_aborts_before_other_target_write(self):
         self.apply(); path=Path(self.item()['path'])
-        path.write_text(installer.read(path).replace('Test policy.', 'Local edit.'))
+        path.write_bytes(path.read_bytes().replace(b'Test policy.', b'Local edit.'))
         with self.assertRaisesRegex(ValueError, 'changed locally'):
             self.apply([self.item('kiro'),self.item()])
         self.assertFalse(Path(self.item('kiro')['path']).exists())
