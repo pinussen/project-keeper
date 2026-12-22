@@ -122,3 +122,6 @@ Reconstructed the two new Python files from revision 5de584ae501a90c504ecd30c0f4
 
 ## 2026-12-22 - iterative reviews and handoff
 Extended scripts/task_register.py and docs/SHARED_TASKS.md with revision-linked review decisions, retained conflict scopes, confirmed token rotation and a coordinated schema 1 upgrade guide. No adopting projects touched. Windows Python 3.11 discovery passed 18/19 including all four Git register tests. The additional legacy open-review fixture passed separately. Unchanged installer code raised a managed-content conflict in test_update_preserves_edits_outside_managed_block. Left installer behavior outside this change. Git diff whitespace check passed. Next step is PR review.
+
+## 2026-12-22 - PR #2 review corrections
+Review decisions now check the latest submit event and current owner. Regression test verifies both are rejected after transfer, state stays unchanged and an independent reviewer succeeds. Installer tests edit bytes to avoid Windows newline translation without changing production checks. Full Windows discovery passed 21/21 in 96.405 seconds. Ready for review.

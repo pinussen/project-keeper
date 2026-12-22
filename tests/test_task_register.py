@@ -63,6 +63,19 @@ class RegisterTests(unittest.TestCase):
         self.assertEqual(task["history"][0], original)
         self.assertEqual(task["history"][1]["revision"], "r1")
 
+    def test_submitter_cannot_approve_after_handoff(self):
+        old = ("--owner", "one", "--token", self.claim()["token"])
+        self.call("start", "A", *old)
+        self.call("submit", "A", *old, "--revision", "r1", "--evidence", "tested")
+        moved = self.call("handoff", "A", *old, "--new-owner", "two", "--branch",
+                          "work/two", "--confirm", "--evidence", "stopped")["task"]
+        finish = ("finish", "A", "--owner", "two", "--token", moved["token"],
+                  "--revision", "r1", "--confirm", "--evidence", "verified")
+        for reviewer in ("one", "two"):
+            self.call(*finish, "--reviewer", reviewer, ok=False)
+        self.assertEqual(self.call("list")["tasks"]["A"], moved)
+        self.assertEqual(self.call(*finish, "--reviewer", "peer")["task"]["status"], "done")
+
     def test_review_rounds_and_transfer(self):
         token = self.claim()["token"]
         old = ("--owner", "one", "--token", token)

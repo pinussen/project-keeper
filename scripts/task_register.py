@@ -76,7 +76,18 @@ def transition(data, a):
                 raise ValueError("Review revision mismatch")
             if a.command == "request-changes" and not (a.revision and a.reviewer and a.feedback):
                 raise ValueError("Revision, reviewer and feedback required")
-            if a.reviewer == a.owner:
+            # Ownership can change several times while the same review is open.
+            transferred = False
+            submitter = None
+            for event in reversed(t["history"]):
+                if event["action"] == "submit":
+                    submitter = event["owner"]
+                    break
+                if event["action"] == "handoff":
+                    transferred = True
+            if transferred and (not a.reviewer or not submitter):
+                raise ValueError("Reviewer and original submitter required after handoff")
+            if a.reviewer and a.reviewer in (a.owner.strip(), (submitter or "").strip()):
                 raise ValueError("Independent reviewer required")
             details.update(revision=revision or a.revision or uuid.uuid4().hex,
                            reviewer=a.reviewer, feedback=a.feedback or a.evidence)

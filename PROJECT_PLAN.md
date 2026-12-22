@@ -106,3 +106,6 @@ Explicitly authorized multi-agent coordination. Add an opt-in Git-backed task re
 ## Follow-up: iterative review and handoff (2026-12-22)
 In progress on feature/review-handoff. Preserve schema 1 reservations across review cycles, record revision-linked feedback and rotate tokens on explicit transfer. Verify with local Git tests, document coordinated upgrades and open a PR. No adopting-project changes.
 Implementation and register verification done. All five register tests passed across two runs. One unrelated Windows installer test failed (see work log). Ready for PR review, adoption deferred.
+
+PR #2 follow-up in progress. Prevent submitter approval after transfer, preserve exact managed bytes in Windows test fixtures and rerun full discovery.
+PR #2 follow-up done. All 21 Windows tests passed, including independent review after handoff and byte-preserving CRLF fixtures.

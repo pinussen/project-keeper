@@ -45,7 +45,9 @@ register finish P1 --owner worker-a --token "$TOKEN" --revision r2 --reviewer pe
 
 Only review accepts request-changes. The resulting changes_requested state holds the scope and accepts heartbeat, start, block, handoff or confirmed release. Repeat start and submit as needed. History links submissions and decisions by revision, with UTC time, owner and branch. Decisions include reviewer and feedback (approval defaults to evidence).
 
-Legacy submit without --revision generates a register ID visible in list. Use that ID for review and check the source revision in evidence. For an older open review with no ID, supply the verified source revision at decision time. Legacy finish without a structured submission still accepts confirmation and evidence alone, leaving reviewer unknown and generating an ID if needed. Historical entries remain unchanged.
+Legacy submit without --revision generates a register ID visible in list. Use that ID for review and check the source revision in evidence. For an older open review with no ID, supply the verified source revision at decision time. Legacy finish without a structured submission or subsequent transfer still accepts confirmation and evidence alone, leaving reviewer unknown and generating an ID if needed. Historical entries remain unchanged.
+
+After any handoff during review, --reviewer is mandatory even for legacy submissions. The reviewer must differ from both the owner recorded at submission and the current reservation owner. Further transfers do not reset this check.
 
 ## Transfer an active reservation
 
